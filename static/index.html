@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="校园食堂菜品营养与订单管理系统：菜品管理、套餐搭配、订单事务、触发器扣库存、销量排行与营养统计。">
+  <title>校园食堂菜品营养与订单管理系统</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard" aria-label="返回数据总览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <path d="M12 29c0-9 7.5-15.5 23-16-1 14.5-8 22-18 22-3 0-5-2.5-5-6Z" fill="#fff" opacity=".95"/>
+            <path d="M13 35c4-8 11-14 20-19" stroke="#1d8f73" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M23 28v8M13 28h20" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>青禾食堂</strong>
+          <small>营养与订单管理</small>
+        </span>
+      </a>
+
+      <div class="nav-label">工作台</div>
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item" type="button" data-nav="dashboard">
+          <span class="nav-icon">📊</span><span>数据总览</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="dishes">
+          <span class="nav-icon">🥗</span><span>菜品管理</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="combos">
+          <span class="nav-icon">🍱</span><span>套餐搭配</span>
+        </button>
+      </nav>
+
+      <div class="nav-label">点餐与运营</div>
+      <nav class="nav-list" aria-label="运营导航">
+        <button class="nav-item" type="button" data-nav="order">
+          <span class="nav-icon">🛒</span><span>点餐下单</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="orders">
+          <span class="nav-icon">🧾</span><span>订单记录</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="sales">
+          <span class="nav-icon">🏆</span><span>销量排行</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="nutrition">
+          <span class="nav-icon">💚</span><span>营养统计</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="fresh-card">
+          <span class="fresh-dot"></span>
+          <div>
+            <strong>今日营业中</strong>
+            <small>数据由 MySQL 实时驱动</small>
+          </div>
+        </div>
+        <p class="sidebar-version">Campus Canteen · v1.0</p>
+      </div>
+    </aside>
+
+    <div class="main-panel">
+      <header class="topbar">
+        <div class="topbar-title">
+          <div class="eyebrow">CAMPUS CANTEEN · SMART DINING</div>
+          <h1 id="page-title">数据总览</h1>
+          <p id="page-subtitle">今天也要让每一餐吃得明白、吃得安心。</p>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill"><span aria-hidden="true">🗓️</span><span id="today-text"></span></div>
+          <div class="db-pill" id="db-pill" title="正在检查数据库连接">
+            <span class="db-dot"></span><span id="db-status">连接检查中</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="content" aria-live="polite">
+        <section class="view" id="view-dashboard"></section>
+        <section class="view" id="view-dishes"></section>
+        <section class="view" id="view-combos"></section>
+        <section class="view" id="view-order"></section>
+        <section class="view" id="view-orders"></section>
+        <section class="view" id="view-sales"></section>
+        <section class="view" id="view-nutrition"></section>
+      </main>
+
+      <footer class="page-foot">
+        <span>校园食堂菜品营养与订单管理系统</span>
+        <span>MySQL · Python · 原生前端</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
